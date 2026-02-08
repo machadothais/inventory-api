@@ -1,7 +1,7 @@
 package com.inventory.resource;
 
-import com.inventory.entity.Product;
-import com.inventory.service.ProductService;
+import com.inventory.entity.RawMaterial;
+import com.inventory.service.RawMaterialService;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.*;
@@ -10,37 +10,37 @@ import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
-@Path("/api/products")
+@Path("/api/raw-materials")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-public class ProductResource {
+public class RawMaterialResource {
 
     @Inject
-    ProductService service;
+    RawMaterialService service;
 
     @GET
-    public List<Product> list() {
+    public List<RawMaterial> list() {
         return service.listAll();
     }
 
     @GET
     @Path("/{id}")
     public Response get(@PathParam("id") Long id) {
-        Product p = service.findById(id);
-        if (p == null) return Response.status(Response.Status.NOT_FOUND).build();
-        return Response.ok(p).build();
+        RawMaterial rm = service.findById(id);
+        if (rm == null) return Response.status(Response.Status.NOT_FOUND).build();
+        return Response.ok(rm).build();
     }
 
     @POST
-    public Response create(@Valid Product product) {
-        Product created = service.create(product);
+    public Response create(@Valid RawMaterial rawMaterial) {
+        RawMaterial created = service.create(rawMaterial);
         return Response.status(Response.Status.CREATED).entity(created).build();
     }
 
     @PUT
     @Path("/{id}")
-    public Response update(@PathParam("id") Long id, @Valid Product product) {
-        Product updated = service.update(id, product);
+    public Response update(@PathParam("id") Long id, @Valid RawMaterial rawMaterial) {
+        RawMaterial updated = service.update(id, rawMaterial);
         if (updated == null) return Response.status(Response.Status.NOT_FOUND).build();
         return Response.ok(updated).build();
     }
