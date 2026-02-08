@@ -1,80 +1,198 @@
-# inventory-api
+📦 Manufacturing Inventory System
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+FullStack web application to manage products, raw materials, and production planning for a manufacturing industry.
 
-If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
+The system calculates which products can be produced based on available raw materials and prioritizes higher-value products.
 
-## Running the application in dev mode
+🚀 Tech Stack
+Backend
 
-You can run your application in dev mode that enables live coding using:
+Java 21
 
-```shell script
+Quarkus
+
+Hibernate ORM with Panache
+
+Flyway (database migrations)
+
+PostgreSQL
+
+Docker
+
+REST API
+
+Swagger / OpenAPI
+
+Frontend
+
+React
+
+Axios
+
+Vite
+
+Responsive UI
+
+Testing
+
+Cypress (End-to-End testing)
+
+✨ Features
+✅ Product Management
+
+Create, update, delete and list products
+
+Fields:
+
+Code (unique)
+
+Name
+
+Price
+
+✅ Raw Material Management
+
+CRUD for raw materials
+
+Fields:
+
+Code (unique)
+
+Name
+
+Stock quantity
+
+✅ Bill of Materials (BOM)
+
+Associate raw materials to products
+
+Define quantity required for production
+
+Unique constraint per product/material
+
+✅ Production Plan
+
+Calculates how many units of each product can be produced
+
+Based on available raw materials
+
+Prioritizes higher-value products
+
+Shows total production value
+
+✅ API Documentation
+
+Swagger UI available at:
+
+http://localhost:8085/q/swagger-ui
+
+🛠️ How to Run
+1️⃣ Start Database (Docker)
+docker-compose up -d
+
+2️⃣ Run Backend
 ./mvnw quarkus:dev
-```
-
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
-
-## Packaging and running the application
-
-The application can be packaged using:
-
-```shell script
-./mvnw package
-```
-
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
-
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
-
-If you want to build an _über-jar_, execute the following command:
-
-```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
-```
-
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
-
-## Creating a native executable
-
-You can create a native executable using:
-
-```shell script
-./mvnw package -Dnative
-```
-
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
-
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
-```
-
-You can then execute your native executable with: `./target/inventory-api-1.0.0-SNAPSHOT-runner`
-
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
-
-## Related Guides
-
-- Flyway ([guide](https://quarkus.io/guides/flyway)): Handle your database schema migrations
-- Hibernate Validator ([guide](https://quarkus.io/guides/validation)): Validate object properties (field, getter) and method parameters for your beans (REST, CDI, Jakarta Persistence)
-- SmallRye OpenAPI ([guide](https://quarkus.io/guides/openapi-swaggerui)): Document your REST APIs with OpenAPI - comes with Swagger UI
-- REST Jackson ([guide](https://quarkus.io/guides/rest#json-serialisation)): Jackson serialization support for Quarkus REST. This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on it
-- Hibernate ORM with Panache ([guide](https://quarkus.io/guides/hibernate-orm-panache)): Simplify your persistence code for Hibernate ORM via the active record or the repository pattern
-- JDBC Driver - PostgreSQL ([guide](https://quarkus.io/guides/datasource)): Connect to the PostgreSQL database via JDBC
-
-## Provided Code
-
-### Hibernate ORM
-
-Create your first JPA entity
-
-[Related guide section...](https://quarkus.io/guides/hibernate-orm)
-
-[Related Hibernate with Panache section...](https://quarkus.io/guides/hibernate-orm-panache)
 
 
-### REST
+Backend runs on:
 
-Easily start your REST Web Services
+http://localhost:8085
 
-[Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
+3️⃣ Run Frontend
+cd inventory-web
+npm install
+npm run dev
+
+
+Frontend runs on:
+
+http://localhost:5173
+
+🧪 Testing
+Cypress E2E Tests
+
+The project includes an end-to-end test validating the full flow:
+
+Frontend → API → Database
+
+Run Cypress
+cd inventory-web
+npx cypress open
+
+
+Then select:
+
+E2E Testing → happy-path.cy.js
+
+
+This test validates:
+
+✅ Product creation
+✅ Listing
+✅ Full frontend-backend integration
+
+🗄️ Database
+
+Managed via Flyway migrations:
+
+src/main/resources/db/migration
+
+
+Tables:
+
+product
+
+raw_material
+
+product_bom
+
+📐 Architecture
+React (Frontend)
+      ↓
+Quarkus REST API
+      ↓
+PostgreSQL
+
+
+Separation between frontend and backend follows REST API best practices.
+
+🎯 Design Decisions
+
+Prioritized clean architecture and readability
+
+Database constraints ensure data integrity
+
+Flyway used for versioned schema control
+
+Docker ensures reproducible environment
+
+Cypress validates real user flows
+
+📌 Possible Improvements
+
+Authentication / authorization
+
+Advanced production optimization algorithms
+
+Dashboard with charts
+
+CI/CD pipeline
+
+👩‍💻 Author
+
+Developed by Tatiane Fernanda Machado
+
+FullStack Developer
+Focused on modern Java + React ecosystem
+
+🏁 Final Notes
+
+This project was built as a practical FullStack challenge focusing on:
+
+Clean backend architecture
+
+Solid database design
+
+Functional and responsive frontend
+
+End-to-end testing
