@@ -40,10 +40,17 @@ public class ProductResource {
     @PUT
     @Path("/{id}")
     public Response update(@PathParam("id") Long id, @Valid Product product) {
+    try {
         Product updated = service.update(id, product);
         if (updated == null) return Response.status(Response.Status.NOT_FOUND).build();
         return Response.ok(updated).build();
+    } catch (jakarta.persistence.PersistenceException e) {
+        return Response.status(Response.Status.CONFLICT)
+                .entity(new com.inventory.DTO.ErrorResponse("Product code already exists"))
+                .build();
     }
+}
+
 
     @DELETE
     @Path("/{id}")
