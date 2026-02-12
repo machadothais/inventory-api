@@ -27,11 +27,15 @@ public class ProductService {
     public Product update(Long id, Product updated) {
         Product p = Product.findById(id);
         if (p == null) return null;
-
+    
+        Product existing = Product.find("code", updated.code).firstResult();
+        if (existing != null && !existing.id.equals(id)) {
+            throw new jakarta.persistence.PersistenceException("Duplicate code");
+        }
+    
         p.code = updated.code;
         p.name = updated.name;
         p.price = updated.price;
-
         return p;
     }
 

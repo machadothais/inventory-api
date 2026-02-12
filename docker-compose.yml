@@ -1,7 +1,6 @@
 version: "3.9"
 
 services:
-
   postgres:
     image: postgres:15
     container_name: inventory-postgres
@@ -12,7 +11,9 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - inventory_postgres_data:/var/lib/postgresql/data
 
 volumes:
-  postgres_data:
+  inventory_postgres_data:
+    name: inventory_postgres_data
+

@@ -27,11 +27,15 @@ public class RawMaterialService {
     public RawMaterial update(Long id, RawMaterial updated) {
         RawMaterial rm = RawMaterial.findById(id);
         if (rm == null) return null;
-
+    
+        RawMaterial existing = RawMaterial.find("code", updated.code).firstResult();
+        if (existing != null && !existing.id.equals(id)) {
+            throw new jakarta.persistence.PersistenceException("Duplicate code");
+        }
+    
         rm.code = updated.code;
         rm.name = updated.name;
         rm.stockQuantity = updated.stockQuantity;
-
         return rm;
     }
 

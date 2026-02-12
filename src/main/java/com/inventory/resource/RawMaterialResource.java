@@ -40,9 +40,15 @@ public class RawMaterialResource {
     @PUT
     @Path("/{id}")
     public Response update(@PathParam("id") Long id, @Valid RawMaterial rawMaterial) {
-        RawMaterial updated = service.update(id, rawMaterial);
-        if (updated == null) return Response.status(Response.Status.NOT_FOUND).build();
-        return Response.ok(updated).build();
+        try {
+            RawMaterial updated = service.update(id, rawMaterial);
+            if (updated == null) return Response.status(Response.Status.NOT_FOUND).build();
+            return Response.ok(updated).build();
+        } catch (jakarta.persistence.PersistenceException e) {
+            return Response.status(Response.Status.CONFLICT)
+                    .entity(new com.inventory.DTO.ErrorResponse("Raw material code already exists"))
+                    .build();
+        }
     }
 
     @DELETE
